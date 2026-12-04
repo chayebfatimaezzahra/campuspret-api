@@ -64,4 +64,4 @@ jobs:
         with:
           context: .
           load: true
-          tags: campuspret-api:${{ github.sha }}# CI Pipeline CampusPret
+          tags: campuspret-api:${{ github.sha }}
