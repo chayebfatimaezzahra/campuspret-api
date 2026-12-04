@@ -1,6 +1,10 @@
 # syntax=docker/dockerfile:1
+# Image de l'API CampusPrêt : construction multi-étapes, exécution non-root.
+
 FROM node:24-alpine AS base
 WORKDIR /app
+# Installation des outils de compilation requis pour argon2 sur Alpine
+RUN apk add --no-cache python3 make g++
 
 FROM base AS build
 COPY package.json package-lock.json prisma.config.ts ./
