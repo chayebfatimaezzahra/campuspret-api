@@ -1,0 +1,52 @@
+@base = http://localhost:3000/api/v1
+
+### 0. Connexion étudiante (Léa)
+# @name loginLea
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "lea.martin@campus.example", "password": "Campus2026!" }
+
+### 0. Connexion admin
+# @name loginAdmin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@campus.example", "password": "Campus2026!" }
+
+### 0. Connexion étudiante (Yanis)
+# @name loginYanis
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "yanis.rahmani@campus.example", "password": "Campus2026!" }
+
+
+### ==========================================
+### CAPTURES D'ÉCRAN POUR LE COMPTE RENDU
+### ==========================================
+
+### [CAPTURE 3a] Emprunt réussi par Léa sur le MacBook (201 Created)
+POST {{base}}/items/7/loans
+Authorization: Bearer {{loginLea.response.body.accessToken}}
+
+### [CAPTURE 3b] Objet déjà emprunté par Yanis (409 ITEM_UNAVAILABLE)
+POST {{base}}/items/7/loans
+Authorization: Bearer {{loginYanis.response.body.accessToken}}
+
+### (Préparation) 2ème emprunt de Léa (ThinkPad) (pour atteindre la limite)
+POST {{base}}/items/8/loans
+Authorization: Bearer {{loginLea.response.body.accessToken}}
+
+### (Préparation) Yanis emprunte la Caméra (pour que Léa ne l'ait pas)
+POST {{base}}/items/9/loans
+Authorization: Bearer {{loginYanis.response.body.accessToken}}
+
+### [CAPTURE 3c] Limite de 2 prêts atteinte pour Léa (Sony) (409 LOAN_LIMIT)
+POST {{base}}/items/10/loans
+Authorization: Bearer {{loginLea.response.body.accessToken}}
+
+### [CAPTURE 3d] Retour par un autre étudiant (Yanis tente de rendre le prêt de Léa)
+# Attention : remplace le "1" par l'ID du prêt que tu verras dans la réponse de la capture 3a
+POST {{base}}/loans//return
+Authorization: Bearer {{loginYanis.response.body.accessToken}}

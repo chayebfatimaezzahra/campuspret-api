@@ -1,0 +1,55 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum Category {
+  LAPTOP
+  CAMERA
+  AUDIO
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(STUDENT)
+  createdAt    DateTime @default(now())
+  loans        Loan[]
+}
+
+model Item {
+  id        Int      @id @default(autoincrement())
+  name      String
+  category  Category
+  createdAt DateTime @default(now())
+  loans     Loan[]
+
+  @@index([category])
+}
+
+model Loan {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  itemId     Int
+  dueAt      DateTime
+  returnedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([userId, returnedAt])
+  @@index([itemId, returnedAt])
+}

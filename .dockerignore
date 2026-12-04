@@ -1,0 +1,12 @@
+node_modules
+src/generated
+dist
+coverage
+tests
+.git
+.github
+.env
+*.db
+Dockerfile
+compose.yaml
+*.md
