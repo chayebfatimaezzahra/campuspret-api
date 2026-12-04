@@ -3,8 +3,13 @@ import { defineConfig } from 'prisma/config';
 try {
   process.loadEnvFile();
 } catch {
-  // Pas de .env : on garde les variables d'environnement existantes.
+  // Pas de .env
 }
+
+const isCI = process.env.GITHUB_ACTIONS === 'true';
+const dbUrl = isCI
+  ? 'postgresql://campus:campus-ci@localhost:5432/campuspret_test'
+  : (process.env.DATABASE_URL ?? 'postgresql://campus:campus-dev@localhost:5432/campuspret');
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',
@@ -13,6 +18,6 @@ export default defineConfig({
     seed: 'node prisma/seed.ts',
   },
   datasource: {
-    url: process.env.DATABASE_URL ?? 'postgresql://campus:campus-dev@localhost:5432/campuspret',
+    url: dbUrl,
   },
 });

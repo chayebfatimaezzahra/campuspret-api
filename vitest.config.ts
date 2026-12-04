@@ -1,8 +1,9 @@
-
 import { defineConfig } from 'vitest/config';
 
-const testDb =
-  'postgresql://campus:campus-dev@localhost:5432/campuspret_test';
+const isCI = process.env.GITHUB_ACTIONS === 'true';
+const testDb = isCI
+  ? 'postgresql://campus:campus-ci@localhost:5432/campuspret_test'
+  : (process.env.DATABASE_URL ?? 'postgresql://campus:campus-dev@localhost:5432/campuspret_test');
 
 export default defineConfig({
   test: {
